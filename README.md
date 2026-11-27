@@ -1,26 +1,27 @@
 # Recommendit · Centro de soporte
 
-Sitio estático para la URL de soporte de la ficha de Recommendit en App Store.
+Sitio público de soporte y privacidad para la ficha de Recommendit en App Store.
 
-## Activar GitHub Pages
+## Direcciones
 
-1. Abrir **Settings → Pages** en este repositorio público.
-2. En **Build and deployment**, elegir **Deploy from a branch**.
-3. Elegir **main** y **/(root)**, y pulsar **Save**.
-4. Verificar en una ventana privada que la URL funciona sin iniciar sesión:
-   https://villegatta.github.io/recommendit-support/
+- Soporte: https://villegatta.github.io/recommendit-support/
+- Política de privacidad: https://villegatta.github.io/recommendit-support/privacy.html
 
-## Antes de usarlo en App Store Connect
+El repositorio contiene `index.html` y `privacy.html`. La URL HTTPS de GitHub Pages debe comprobarse en un navegador sin iniciar sesión antes de declararla en App Store Connect.
 
-- Incorporar un correo electrónico de soporte real o algún otro dato de contacto efectivo. GitHub Issues por sí solo no sustituye los datos de contacto exigidos por Apple.
-- Eliminar cualquier aviso provisional de la página cuando se disponga del canal de contacto definitivo.
-- Comprobar enlaces y FAQ contra la versión de producción de Recommendit.
-- Preparar **por separado** la URL pública de política de privacidad obligatoria para iOS.
+## Alojamiento GitHub Pages
 
-## Campo de App Store Connect
+En Settings → Pages, usar **Deploy from a branch**, rama **main**, carpeta **/(root)**.
 
-**App Store Connect → Apps → Recommendit → versión de iOS → Support URL**.
+## Contacto
 
-URL objetivo: `https://villegatta.github.io/recommendit-support/`.
+El correo operativo de soporte y privacidad figura en `index.html` y `privacy.html`. Se debe mantener actualizado. Evitar el uso de GitHub Issues como único canal de soporte para usuarios sin cuenta.
 
-La URL solo debe introducirse una vez activado GitHub Pages, comprobada la accesibilidad y publicado un contacto real.
+## App Store Connect
+
+- **Support URL:** https://villegatta.github.io/recommendit-support/
+- **Privacy Policy URL:** https://villegatta.github.io/recommendit-support/privacy.html
+
+La política describe el estado revisado de la app a 27/11/2026. **Antes de publicar una nueva versión, revisar sus afirmaciones frente al binario, SDKs, proveedores y funciones realmente activas.** Debe verificarse la declaración App Privacy y el funcionamiento de eliminación de cuentas.
+
+La aplicación sigue siendo gratuita en la versión inicial, sin suscripciones ni afiliación activas.
