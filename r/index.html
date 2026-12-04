@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Recommendit</title>
+<script>
+const payload = location.hash.slice(1) || location.search.slice(1);
+const nativeURL = 'recommendit://open/r/?' + payload;
+const storeID = '6839720062';
+if (storeID) {
+  const banner = document.createElement('meta');
+  banner.name = 'apple-itunes-app';
+  banner.content = 'app-id=' + storeID + ', app-argument=' + nativeURL.replaceAll(',', '%2C');
+  document.head.appendChild(banner);
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f4;color:#202120;font:18px/1.5 system-ui}
+main{max-width:36rem;margin:9vh auto;padding:1.5rem}header{font-weight:700}
+article{background:white;padding:1.5rem;margin:1.5rem 0;border-radius:1rem}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;margin:.4rem 0}p{overflow-wrap:anywhere}
+#sender{color:#315a43;font-weight:650}a{display:inline-block;padding:.65rem 1.1rem;border-radius:2rem;color:#244c36}
+[hidden]{display:none!important}#open{color:white;background:#315a43;text-decoration:none}
+</style></head><body><main><header>Recommendit</header>
+<article><p id="sender"></p><h1 id="title">Recomendación</h1><p id="type"></p><p id="about"></p></article>
+<a id="open">Abrir en Recommendit</a> <a id="install" href="https://apps.apple.com/es/app/recommendit/id6839720062">Instalar la app</a>
+<p><a id="copyInstall" hidden href="https://apps.apple.com/es/app/recommendit/id6839720062">Copiar recomendación e instalar</a></p>
+<p id="hint">Tras instalarla, vuelve aquí y toca Abrir en Recommendit. Si copias el enlace, también puedes pegarlo en la bienvenida de la app.</p></main>
+<script>
+const params = new URLSearchParams(payload.replaceAll('+', '%2B'));
+const en = navigator.language.startsWith('en');
+const field = (key, limit) => (params.get(key) || '').slice(0, limit);
+const show = (id, text) => { const el=document.getElementById(id); el.textContent=text; el.hidden=!text; };
+const sender = field('from', 100);
+const title = field('title', 256);
+const names = {Películas:'Film', Series:'TV show', Libros:'Book', Restaurantes:'Restaurant', Podcasts:'Podcast', Videojuegos:'Video game'};
+const category=field('type',48);
+document.documentElement.lang=en?'en':'es';
+show('sender', sender ? sender+(en?' recommends':' te recomienda') : '');
+show('title', title || (en?'Recommendation':'Recomendación'));
+show('type', en ? (names[category] || category) : category);
+show('about', field('about', 500));
+if (title) document.title=title+' · Recommendit';
+document.getElementById('open').href=nativeURL;
+const copyInstall = document.getElementById('copyInstall');
+if (title && navigator.clipboard) {
+  copyInstall.hidden = false;
+  copyInstall.onclick = async event => {
+    event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      location.assign(copyInstall.href);
+    } catch {
+      show('hint', en ? 'Install the app, then return here and tap Open in Recommendit.' :
+                         'Instala la app, vuelve aquí y toca Abrir en Recommendit.');
+    }
+  };
+}
+if (en) { copyInstall.textContent='Copy recommendation and install'; show('open','Open in Recommendit'); show('install','Install the app');
+show('hint','After installing, return here and tap Open in Recommendit. If you copy the link, you can also paste it on the app’s welcome screen.'); }
+if (!title) document.getElementById('open').hidden = true;
+</script></body></html>
