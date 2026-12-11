@@ -6,8 +6,10 @@ Sitio público de soporte y privacidad para la ficha de Recommendit en App Store
 
 - Soporte: https://villegatta.github.io/recommendit-support/
 - Política de privacidad: https://villegatta.github.io/recommendit-support/privacy.html
+- Support (English): https://villegatta.github.io/recommendit-support/en/
+- Privacy policy (English): https://villegatta.github.io/recommendit-support/en/privacy.html
 
-El repositorio contiene `index.html` y `privacy.html`. La URL HTTPS de GitHub Pages debe comprobarse en un navegador sin iniciar sesión antes de declararla en App Store Connect.
+El repositorio contiene `index.html` y `privacy.html`, y sus versiones inglesas en `en/`. La URL HTTPS de GitHub Pages debe comprobarse en un navegador sin iniciar sesión antes de declararla en App Store Connect.
 
 ## Alojamiento GitHub Pages
 
