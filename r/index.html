@@ -22,10 +22,10 @@ updateBanner();
 main{max-width:36rem;margin:9vh auto;padding:1.5rem}header{font-weight:700}
 article{background:white;padding:1.5rem;margin:1.5rem 0;border-radius:1rem}
 h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;margin:.4rem 0}p{overflow-wrap:anywhere}
-#sender{color:#315a43;font-weight:650}a{display:inline-block;padding:.65rem 1.1rem;border-radius:2rem;color:#244c36}
+#sender{color:#315a43;font-weight:650}#msg{font-style:italic;white-space:pre-line}a{display:inline-block;padding:.65rem 1.1rem;border-radius:2rem;color:#244c36}
 [hidden]{display:none!important}#open{color:white;background:#315a43;text-decoration:none}
 </style></head><body><main><header>Recommendit</header>
-<article><p id="sender"></p><h1 id="title">Recomendación</h1><p id="type"></p><p id="about"></p></article>
+<article><p id="sender"></p><p id="msg"></p><h1 id="title">Recomendación</h1><p id="type"></p><p id="about"></p></article>
 <a id="open">Abrir en Recommendit</a> <a id="install" href="https://apps.apple.com/es/app/recommendit/id6839720062">Instalar la app</a>
 <p><a id="copyInstall" hidden href="https://apps.apple.com/es/app/recommendit/id6839720062">Copiar recomendación e instalar</a></p>
 <p id="hint">Tras instalarla, vuelve aquí y toca Abrir en Recommendit. Si copias el enlace, también puedes pegarlo en la bienvenida de la app.</p></main>
@@ -53,6 +53,8 @@ function renderRecommendation() {
   const title = field('title', 256);
   const category = field('type', 48);
   show('sender', sender ? sender + (en ? ' recommends' : ' te recomienda') : '');
+  const message = field('msg', 280).trim();
+  show('msg', message ? (en ? '“' + message + '”' : '«' + message + '»') : '');
   show('title', title || (en ? 'Recommendation' : 'Recomendación'));
   show('type', en ? (names[category] || category) : category);
   show('about', field('about', 500));
