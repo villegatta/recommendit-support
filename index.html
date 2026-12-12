@@ -12,7 +12,7 @@
     body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     main{max-width:780px;margin:0 auto;padding:52px 22px 70px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px;letter-spacing:-.3px}
-    .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font-size:20px}
+    .mark{display:block;flex:none;width:34px;height:34px}
     h1{font-size:clamp(34px,6vw,48px);line-height:1.13;letter-spacing:-1.6px;margin:49px 0 15px}
     h2{font-size:23px;letter-spacing:-.5px;line-height:1.3;margin:0 0 18px}
     p{margin:0 0 18px}
@@ -35,7 +35,7 @@
 <body>
   <main>
     <nav aria-label="Idioma" style="display:flex;justify-content:flex-end;font-size:15px"><a href="./en/" lang="en" hreflang="en">English</a></nav>
-    <header class="brand"><span class="mark" aria-hidden="true">R</span><span>Recommendit</span></header>
+    <header class="brand"><svg class="mark" width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" rx="229" fill="#6CACE4"/><path fill="#fff" fill-rule="evenodd" d="M345 270H628Q673 270 673 315V739Q673 762 649 747L487 637 324 747Q300 762 300 739V315Q300 270 345 270ZM487 344Q506 408 570 427 506 446 487 510 468 446 404 427 468 408 487 344Z"/><circle cx="756" cy="315" r="33" fill="#162C46"/><circle cx="756" cy="315" r="27" fill="#F5D17A"/></svg><span>Recommendit</span></header>
     <h1>Centro de soporte</h1>
     <p class="lead">Ayuda para utilizar Recommendit y gestionar tus recomendaciones en iPhone.</p>
 

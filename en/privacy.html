@@ -12,7 +12,7 @@
     body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     main{max-width:820px;margin:auto;padding:44px 22px 72px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:19px;letter-spacing:-.3px}
-    .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font-size:20px}
+    .mark{display:block;flex:none;width:34px;height:34px}
     h1{font-size:clamp(32px,6vw,46px);line-height:1.13;letter-spacing:-1.4px;margin:43px 0 12px}
     h2{font-size:22px;letter-spacing:-.4px;margin:32px 0 12px}
     h3{font-size:17px;margin:18px 0 6px}
@@ -27,7 +27,7 @@
 <body>
 <main>
 <nav aria-label="Language"><a href="../privacy.html" lang="es" hreflang="es">Español</a></nav>
-<header class="brand"><span class="mark" aria-hidden="true">R</span><span>Recommendit</span></header>
+<header class="brand"><svg class="mark" width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" rx="229" fill="#6CACE4"/><path fill="#fff" fill-rule="evenodd" d="M345 270H628Q673 270 673 315V739Q673 762 649 747L487 637 324 747Q300 762 300 739V315Q300 270 345 270ZM487 344Q506 408 570 427 506 446 487 510 468 446 404 427 468 408 487 344Z"/><circle cx="756" cy="315" r="33" fill="#162C46"/><circle cx="756" cy="315" r="27" fill="#F5D17A"/></svg><span>Recommendit</span></header>
 <h1>Privacy Policy</h1>
 <p class="muted">Recommendit for iPhone · Updated: 12 December 2026</p>
 <p>This policy applies to the public App Store version of Recommendit. You can search, save and share recommendations without creating an account. Your personal library is stored on your iPhone and is not synchronised with a remote Recommendit profile.</p>
