@@ -5,8 +5,13 @@
 const currentPayload = () => location.hash.slice(1) || location.search.slice(1);
 const nativeURL = () => 'recommendit://open/r/?' + currentPayload();
 const storeID = '6839720062';
+// Android abre la app con un intent; si no está instalada, Chrome lleva a Google Play.
+const android = /Android/i.test(navigator.userAgent);
+const playURL = 'https://play.google.com/store/apps/details?id=com.miguel.recommendit';
+const androidURL = () => 'intent://open/r/?' + currentPayload() +
+  '#Intent;scheme=recommendit;package=com.miguel.recommendit;S.browser_fallback_url=' + encodeURIComponent(playURL) + ';end';
 function updateBanner() {
-  if (!storeID) return;
+  if (!storeID || android) return;
   let banner = document.querySelector('meta[name="apple-itunes-app"]');
   if (!banner) {
     banner = document.createElement('meta');
@@ -35,6 +40,10 @@ document.documentElement.lang = en ? 'en' : 'es';
 const names = {Películas:'Film', Series:'TV show', Libros:'Book', Restaurantes:'Restaurant', Podcasts:'Podcast', Videojuegos:'Video game', 'Música':'Music', Vinos:'Wine'};
 const openApp = document.getElementById('open');
 const copyInstall = document.getElementById('copyInstall');
+if (android) {
+  document.getElementById('install').href = playURL;
+  copyInstall.href = playURL;
+}
 if (en) {
   openApp.textContent = 'Open in Recommendit';
   document.getElementById('install').textContent = 'Install the app';
@@ -57,7 +66,7 @@ function renderRecommendation() {
   show('type', en ? (names[category] || category) : category);
   show('about', field('about', 500));
   document.title = title ? title + ' · Recommendit' : 'Recommendit';
-  openApp.href = nativeURL();
+  openApp.href = android ? androidURL() : nativeURL();
   openApp.hidden = !title;
   copyInstall.hidden = !title || !navigator.clipboard;
   updateBanner();
